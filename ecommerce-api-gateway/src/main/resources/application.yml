@@ -1,0 +1,64 @@
+server:
+  port: 8080
+
+# JWT secret (auth-service ke app.jwt.secret se bilkul same). Ye ROOT level par hona chahiye.
+app:
+  jwt:
+    secret: ybMdwbieAlxkwv225lqcaZ7IIpWVw/OCB36wJI8Vm4c=
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # Har route par JWT check. Kaun open hai / kaun secured, RouteValidator decide karta hai.
+      # (Isse discovery-locator wale raste bhi protected rehte hain.)
+      default-filters:
+        - AuthenticationFilter
+
+      # 1. Global CORS Setup
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+
+      # 2. Enable Discovery Locator for automatic service routing from Eureka
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+      # 3. Routes
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+
+        - id: product-service
+          uri: lb://product-service
+          predicates:
+            - Path=/api/products/**
+
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
