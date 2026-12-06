@@ -29,8 +29,10 @@ public class AuthenticationFilter extends AbstractGatewayFilterFactory<Authentic
 	@Override
 	public GatewayFilter apply(Config config) {
 		return (exchange, chain) -> {
+			
 			// Client ke bheje hue X-User-* headers hamesha hata do (spoofing se bachne ke
 			// liye)
+			
 			ServerHttpRequest request = exchange.getRequest().mutate().headers(h -> {
 				h.remove(H_EMAIL);
 				h.remove(H_ROLE);
