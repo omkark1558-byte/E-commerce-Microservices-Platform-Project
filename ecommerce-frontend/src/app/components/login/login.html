@@ -1,0 +1,72 @@
+<div class="login-container">
+  <!-- Left Side Brand / Banner Section -->
+  <div class="brand-section">
+    <div class="brand-logo">SHOPLUXE</div>
+    <div class="brand-content">
+      <h1>Every big thing starts small</h1>
+      <p>Log in and continue growing your shopping experience.</p>
+    </div>
+    <div class="brand-footer">
+      <small class="text-white-50">© 2026 SHOPLUXE Inc.</small>
+    </div>
+  </div>
+
+  <!-- Right Side Form Section -->
+  <div class="card-section">
+    <div class="login-card">
+
+      <h2>{{ isLoginMode ? 'Log in to your account' : 'Create an account' }}</h2>
+
+      <!-- Login / Sign Up Tabs -->
+      <div class="btn-group-custom mb-4">
+        <button type="button" class="tab-btn" [class.active]="isLoginMode" (click)="isLoginMode = true; errorMessage=''; successMessage=''">LOGIN</button>
+        <button type="button" class="tab-btn" [class.active]="!isLoginMode" (click)="isLoginMode = false; errorMessage=''; successMessage=''">SIGN UP</button>
+      </div>
+
+      <!-- Alerts -->
+      <div *ngIf="errorMessage" class="error-alert">{{ errorMessage }}</div>
+      <div *ngIf="successMessage" class="success-alert">{{ successMessage }}</div>
+
+      <!-- Form -->
+      <form (ngSubmit)="onSubmit()">
+        <!-- Full Name (Only for Registration) -->
+        <div class="form-group" *ngIf="!isLoginMode">
+          <label>Full Name</label>
+          <div class="input-wrapper">
+            <span class="icon">👤</span>
+            <input type="text" placeholder="Enter your full name" [(ngModel)]="credentials.fullName" name="fullName" required>
+          </div>
+        </div>
+
+        <!-- Username / Email -->
+        <div class="form-group">
+          <label>Username / Email</label>
+          <div class="input-wrapper">
+            <span class="icon">✉️</span>
+            <input type="text" placeholder="Enter your username" [(ngModel)]="credentials.username" name="username" required autocomplete="username">
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <span class="icon">🔒</span>
+            <input type="password" placeholder="Enter your password" [(ngModel)]="credentials.password" name="password" required [attr.autocomplete]="isLoginMode ? 'current-password' : 'new-password'">
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-login" [disabled]="loading">
+          {{ loading ? 'Please wait...' : (isLoginMode ? 'Log in' : 'Register') }}
+        </button>
+      </form>
+
+      <!-- Back to Store link -->
+      <div class="card-footer-text">
+        <a routerLink="/">← Back to Store</a>
+      </div>
+
+    </div>
+  </div>
+</div>

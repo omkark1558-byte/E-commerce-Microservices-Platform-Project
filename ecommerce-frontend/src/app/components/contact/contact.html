@@ -1,0 +1,66 @@
+<p>contact works!</p>
+<div class="contact-page">
+  <div class="contact-container">
+
+    <!-- Left Side: Info Section -->
+    <div class="contact-info-section">
+      <h1 class="contact-title">Contact Us</h1>
+      <div class="title-underline"></div>
+
+      <p class="contact-intro">
+        We'd love to hear from you. Reach out with questions, project ideas, or collaboration inquiries.
+      </p>
+
+      <div class="info-group">
+        <span class="info-label">PHONE</span>
+        <p class="info-value">(236) 888-4198</p>
+      </div>
+
+      <div class="info-group">
+        <span class="info-label">EMAIL</span>
+        <p class="info-value">support@shopluxe.com</p>
+      </div>
+
+      <div class="info-group">
+        <span class="info-label">LOCATION</span>
+        <p class="info-value">Pune, Maharashtra, India</p>
+      </div>
+
+      <!-- Back to Store link -->
+      <div class="mt-4">
+        <a routerLink="/" class="back-link">← Back to Store</a>
+      </div>
+    </div>
+
+    <!-- Right Side: Form Section -->
+    <div class="contact-form-section">
+      <div class="form-card">
+        <h3 class="form-heading">SEND AN INQUIRY</h3>
+
+        <!-- Success/Error Message -->
+        <div *ngIf="successMessage" class="alert-success">{{ successMessage }}</div>
+
+        <form (ngSubmit)="sendMessage()">
+          <div class="mb-3">
+            <input type="text" class="custom-input" placeholder="Full Name" [(ngModel)]="contactForm.fullName" name="fullName" required>
+          </div>
+
+          <div class="mb-3">
+            <input type="email" class="custom-input" placeholder="Email Address" [(ngModel)]="contactForm.email" name="email" required>
+          </div>
+
+          <div class="mb-3">
+            <input type="text" class="custom-input" placeholder="Subject" [(ngModel)]="contactForm.subject" name="subject" required>
+          </div>
+
+          <div class="mb-4">
+            <textarea class="custom-textarea" rows="4" placeholder="Message" [(ngModel)]="contactForm.message" name="message" required></textarea>
+          </div>
+
+          <button type="submit" class="btn-send-message">SEND MESSAGE</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
