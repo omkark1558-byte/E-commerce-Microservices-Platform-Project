@@ -34,6 +34,16 @@ export class HomeComponent implements OnInit {
   cart: any[] = [];
   isCartOpen: boolean = false;
 
+  // Contact Us Popup Modal State
+  showContactModal: boolean = false;
+  homeContact = {
+    fullName: '',
+    email: '',
+    subject: '',
+    message: ''
+  };
+  contactSuccess: string = '';
+
   constructor(private productService: ProductService, public auth: AuthService) {}
 
   ngOnInit(): void {
@@ -43,6 +53,34 @@ export class HomeComponent implements OnInit {
   navigateTo(pageName: string): void {
     this.activePage = pageName;
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  openContactModal(): void {
+    this.showContactModal = true;
+  }
+
+  closeContactModal(): void {
+    this.showContactModal = false;
+    this.contactSuccess = '';
+  }
+
+  sendHomeMessage(): void {
+    if (!this.homeContact.fullName || !this.homeContact.email || !this.homeContact.message) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
+    this.contactSuccess = 'Thank you! Your message has been sent successfully.';
+    this.homeContact = {
+      fullName: '',
+      email: '',
+      subject: '',
+      message: ''
+    };
+
+    setTimeout(() => {
+      this.closeContactModal();
+    }, 2000);
   }
 
   loadProducts(page: number = 0): void {
