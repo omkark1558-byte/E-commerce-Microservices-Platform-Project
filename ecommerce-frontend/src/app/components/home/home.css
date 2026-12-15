@@ -1,0 +1,148 @@
+/* ===== Contact Us section (same page) ===== */
+.contact-page {
+  background-color: #f7f3ec; /* Warm cream aesthetic background */
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.contact-container {
+  display: flex;
+  max-width: 1000px;
+  width: 100%;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+/* Left Info Section */
+.contact-info-section {
+  flex: 1;
+  padding-top: 20px;
+}
+
+.contact-title {
+  font-family: 'Georgia', serif;
+  font-size: 48px;
+  font-weight: 400;
+  color: #2b2b2b;
+  margin: 0 0 15px;
+}
+
+.title-underline {
+  width: 40px;
+  height: 2px;
+  background-color: #b87355; /* Terracotta accent line */
+  margin: 0 0 25px;
+}
+
+.contact-intro {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+  margin: 0 0 40px;
+}
+
+.info-group {
+  margin-bottom: 25px;
+}
+
+.info-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #8c5a45;
+  margin-bottom: 5px;
+}
+
+.info-value {
+  font-size: 16px;
+  color: #333;
+  font-weight: 500;
+  margin: 0;
+}
+
+.back-link {
+  color: #555;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.back-link:hover {
+  color: #000;
+}
+
+/* Right Form Section */
+.contact-form-section {
+  flex: 1.2;
+}
+
+.form-heading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #8c5a45;
+  margin: 0 0 25px;
+}
+
+.custom-input, .custom-textarea {
+  width: 100%;
+  padding: 14px 18px;
+  background-color: transparent;
+  border: 1px solid #dcd4cc;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #333;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.custom-input:focus, .custom-textarea:focus {
+  border-color: #b87355;
+  background-color: #fff;
+}
+
+.custom-textarea {
+  resize: vertical;
+}
+
+.btn-send-message {
+  width: 100%;
+  padding: 14px;
+  background-color: #b87355; /* Terracotta button color */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-send-message:hover {
+  background-color: #a36145;
+}
+
+.contact-success {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
